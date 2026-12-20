@@ -424,9 +424,9 @@ function renderWallpaper() {
     wallpaperPanel.style.setProperty('--wall-phone-card-gap', `${cardGap}px`);
     wallpaperPanel.style.setProperty('--wall-phone-card-padding-y', `${Math.max(6, Math.min(panelHeight * 0.006, cardHeight * 0.08))}px`);
     wallpaperPanel.style.setProperty('--wall-phone-card-padding-x', `${Math.max(4, panelWidth * 0.006)}px`);
-    wallpaperPanel.style.setProperty('--wall-phone-time-size', `${Math.max(10, Math.min(cardWidth * 0.14, cardHeight * 0.085))}px`);
-    wallpaperPanel.style.setProperty('--wall-phone-course-size', `${Math.max(9, Math.min(cardWidth * 0.12, cardHeight * 0.07))}px`);
-    wallpaperPanel.style.setProperty('--wall-phone-meta-size', `${Math.max(8, Math.min(cardWidth * 0.08, cardHeight * 0.055))}px`);
+    wallpaperPanel.style.setProperty('--wall-phone-time-size', `${Math.max(10, Math.min(cardWidth * 0.17, cardHeight * 0.12))}px`);
+    wallpaperPanel.style.setProperty('--wall-phone-course-size', `${Math.max(9, Math.min(cardWidth * 0.15, cardHeight * 0.105))}px`);
+    wallpaperPanel.style.setProperty('--wall-phone-meta-size', `${Math.max(8, Math.min(cardWidth * 0.105, cardHeight * 0.08))}px`);
   }
 
   visibleDays.forEach((dayObj, colIdx) => {
@@ -531,6 +531,17 @@ function renderWallpaper() {
       );
     }
   }
+
+  document.querySelectorAll('#wallpaperGrid .wall-card-item').forEach(card => {
+    let attempts = 0;
+    while ((card.scrollHeight > card.clientHeight || card.scrollWidth > card.clientWidth) && attempts < 12) {
+      [...card.children].forEach(content => {
+        const fontSize = parseFloat(getComputedStyle(content).fontSize);
+        content.style.fontSize = `${Math.max(7, fontSize * 0.9)}px`;
+      });
+      attempts++;
+    }
+  });
 }
 
 function updateWallpaperHeader() {
@@ -665,7 +676,8 @@ function setWallpaperResolution(width, height) {
   panel.style.setProperty('--wall-grid-inset-top', `${Math.max(8, panelHeight * gridTopInsetRatio)}px`);
   panel.style.setProperty('--wall-grid-inset-bottom', `${isLandscapeWallpaper ? 0 : Math.max(16, panelHeight * (isTallPhoneWallpaper ? 0.02 : 0.05))}px`);
   panel.style.setProperty('--wall-phone-header-top', `${panelHeight * 0.345}px`);
-  panel.style.setProperty('--wall-phone-grid-top', `${panelHeight * 0.38}px`);
+  panel.style.setProperty('--wall-phone-grid-top', `${panelHeight * 0.33}px`);
+  panel.style.setProperty('--wall-content-shift', `${panelHeight * 0.05}px`);
   panel.style.setProperty('--wall-phone-grid-bottom', '1rem');
   panel.style.setProperty('--wall-phone-column-gap', `${Math.max(6, panelWidth * 0.008)}px`);
   panel.style.setProperty('--wall-phone-card-gap', `${Math.max(6, panelHeight * 0.004)}px`);
@@ -676,9 +688,9 @@ function setWallpaperResolution(width, height) {
   panel.style.setProperty('--wall-card-y', `${Math.max(8, panelHeight * 0.006)}px`);
   panel.style.setProperty('--wall-card-x', `${Math.max(8, panelWidth * 0.004)}px`);
   panel.style.setProperty('--wall-card-min-height', `${Math.max(38, panelHeight * 0.055)}px`);
-  panel.style.setProperty('--wall-time-size', `${Math.max(9, Math.min(panelWidth * 0.0105, typographyHeight * 0.022))}px`);
-  panel.style.setProperty('--wall-card-title-size', `${Math.max(12, Math.min(panelWidth * 0.011, typographyHeight * 0.021))}px`);
-  panel.style.setProperty('--wall-room-size', `${Math.max(8, Math.min(panelWidth * 0.008, typographyHeight * 0.017))}px`);
+  panel.style.setProperty('--wall-time-size', `${Math.max(9, Math.min(panelWidth * 0.013, typographyHeight * 0.027))}px`);
+  panel.style.setProperty('--wall-card-title-size', `${Math.max(12, Math.min(panelWidth * 0.0135, typographyHeight * 0.026))}px`);
+  panel.style.setProperty('--wall-room-size', `${Math.max(8, Math.min(panelWidth * 0.0095, typographyHeight * 0.02))}px`);
 
   document.getElementById('customWidth').value = width;
   document.getElementById('customHeight').value = height;

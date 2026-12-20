@@ -568,6 +568,7 @@ td.sec-code { color: var(--accent); font-weight: 750; }
 .wallpaper-header {
   position: relative;
   z-index: 2;
+  transform: translateY(calc(0px - var(--wall-content-shift, 0px)));
   flex: 0 0 auto;
   margin-top: var(--wall-header-inset, 3%);
   margin-bottom: var(--wall-header-gap, 16px);
@@ -633,6 +634,7 @@ td.sec-code { color: var(--accent); font-weight: 750; }
 .wallpaper-grid {
   position: relative;
   z-index: 2;
+  transform: translateY(calc(0px - var(--wall-content-shift, 0px)));
   min-height: 0;
   flex: 1 1 auto;
   display: grid;
@@ -666,6 +668,7 @@ td.sec-code { color: var(--accent); font-weight: 750; }
 .wallpaper-panel.phone-compact-layout .wallpaper-grid {
   position: absolute;
   inset: var(--wall-phone-grid-top) var(--wall-padding-x) var(--wall-phone-grid-bottom);
+  transform: none;
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   column-gap: var(--wall-phone-column-gap);
@@ -732,6 +735,10 @@ td.sec-code { color: var(--accent); font-weight: 750; }
   padding: var(--wall-card-y, 8px) var(--wall-card-x, 5px);
   text-align: center;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.wall-card-item > * {
+  flex-shrink: 0;
 }
 
 .wall-card-item.light { background: #fff; color: #000; border: 1px solid #ddd; }
